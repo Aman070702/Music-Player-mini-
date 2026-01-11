@@ -1,0 +1,153 @@
+/* 1. Theme Variables */
+:root {
+    --bg-main: #f4f4f9;
+    --bg-card: #ffffff;
+    --text-primary: #333333;
+    --accent-color: #6200ee;
+    --secondary-color: #03dac6;
+    --border-color: #dddddd;
+    --btn-hover: #3700b3;
+}
+
+[data-theme="dark"] {
+    --bg-main: #121212;
+    --bg-card: #1e1e1e;
+    --text-primary: #e0e0e0;
+    --accent-color: #bb86fc;
+    --border-color: #333333;
+    --btn-hover: #cfa1ff;
+}
+
+/* 2. General Styles */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--bg-card);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* 3. Main Three-Column Layout */
+.main-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    height: calc(100vh - 80px); /* Adjust based on header height */
+}
+
+/* Column Sections */
+.all-songs-section, .playlist-section {
+    flex: 1;
+    background-color: var(--bg-card);
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+}
+
+.song-card-section {
+    flex: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 4. Song Card Styles */
+.card {
+    background-color: var(--bg-card);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+#current-song-img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.card-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+/* 5. Components & Buttons */
+button {
+    cursor: pointer;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--accent-color);
+    color: white;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: var(--btn-hover);
+}
+
+select, input {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.scrollable-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+/* Individual Song Item in list */
+.song-item {
+    padding: 10px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+}
+
+.song-item:hover {
+    background-color: rgba(0,0,0,0.05);
+}
+
+/* Default Light Theme */
+:root, body[data-theme="light"] {
+    --bg: #f8f9fa;
+    --text: #212529;
+    --card: #ffffff;
+}
+
+/* Dark Theme - Triggered by JS */
+body[data-theme="dark"] {
+    --bg: #1a1a1a;
+    --text: #f8f9fa;
+    --card: #2d2d2d;
+}
+
+/* You MUST use the variables in your elements */
+body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
